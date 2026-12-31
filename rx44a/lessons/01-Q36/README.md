@@ -4,6 +4,8 @@ RX44A: four motors from a ShanWan Q36
 The Q36 is a small Bluetooth gamepad with no sticks, so its D-pad drives. This
 suits a tracked vehicle, or any with a motor on each side.
 
+![The Q36's buttons, and their names in the code](q36.svg)
+
 | Gamepad | What it does |
 | - | - |
 | D-pad up / down | forward / back: motors DM0 (left) and DM1 (right) |

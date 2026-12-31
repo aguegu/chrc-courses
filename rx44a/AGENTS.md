@@ -115,7 +115,11 @@ can be connected at the same time.
 - **`setMotor()` with 128 becomes -128, the brake.** The lessons stay within
   120, to spare the motor driver. A motor reversed at speed brakes by itself
   for about 0.15 s first.
-- **The Q36 has no sticks**, and its triggers are only 0 or 255.
+- **The Q36 has no sticks**, and its triggers are only 0 or 255. Pressing its
+  Home while playing switches it to media keys (a yellow light) and the
+  program hears nothing; Home again goes back.
+- **To show the person a button,** use the drawings with its name in the
+  code: `01-Q36/q36.svg` and `02-Combo-Q34P/q34p.svg`.
 - **`00-Blank`'s `app.h` doesn't name the gamepad's bytes and buttons.** Copy
   the names from `01-Q36`'s or `02-Combo-Q34P`'s. Another make of gamepad may
   order them differently: the screen's first two rows show the bytes live,

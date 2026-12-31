@@ -4,6 +4,8 @@ RX44A: a car from a ShanWan Q34P
 A car with a servo to steer and one motor to drive, controlled by a Q34P, a
 Bluetooth gamepad with two sticks and two triggers.
 
+![The Q34P's sticks and buttons, and their names in the code](q34p.svg)
+
 | Gamepad | What it does |
 | - | - |
 | left stick, left / right | steers: servo SM0 |

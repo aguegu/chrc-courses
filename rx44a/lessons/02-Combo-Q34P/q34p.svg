@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1170" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>ShanWan Q34P: its sticks and buttons, and their names in the code</title>
+<style>
+.l{fill:none;stroke:#334155;stroke-width:3;stroke-linejoin:round}
+.b{fill:#f8fafc;stroke:#334155;stroke-width:3;stroke-linejoin:round}
+.k{fill:#fff;stroke:#334155;stroke-width:3;stroke-linejoin:round}
+.p{fill:none;stroke:#0284c7;stroke-width:2}
+.d{fill:#0284c7}
+.g{fill:#334155}
+.f{font-size:34px;fill:#334155;text-anchor:middle}
+.n{font-size:23px;font-weight:600;fill:#0f172a}
+.c{font-size:20px;fill:#0369a1;font-family:ui-monospace,Menlo,Consolas,monospace}
+.s{font-size:19px;fill:#475569}
+.e{text-anchor:end}
+.m{text-anchor:middle}
+</style>
+<rect width="1440" height="1170" rx="16" fill="#fff"/>
+<text x="720" y="44" class="n m" style="font-size:28px">ShanWan Q34P <tspan class="s" style="font-weight:400">in blue, the names in inc/app.h</tspan></text>
+
+<!-- the front: traced from the maker's manual -->
+<g transform="translate(330 165) scale(.6)">
+<path class="k" d="M238 150C245 120 260 108 300 88C350 62 400 52 430 55C450 58 470 72 486 82V94C440 78 400 78 365 90C310 105 270 128 238 150Z"/><path class="k" transform="matrix(-1 0 0 1 1299 0)" d="M238 150C245 120 260 108 300 88C350 62 400 52 430 55C450 58 470 72 486 82V94C440 78 400 78 365 90C310 105 270 128 238 150Z"/>
+<path class="b" d="M486 92H813C859 75 899 78 934 90C1009 115 1084 160 1109 205C1149 290 1199 440 1224 540C1244 620 1252 680 1252 720C1249 800 1219 850 1181 890C1159 910 1139 916 1129 912C1059 870 999 760 939 665C914 625 879 598 829 598H470C420 598 385 625 360 665C300 760 240 870 170 912C160 916 140 910 118 890C80 850 50 800 47 720C47 680 55 620 75 540C100 440 150 290 190 205C215 160 290 115 365 90C400 78 440 75 486 92Z"/>
+<circle class="k" cx="347" cy="250" r="92"/><circle class="k" cx="347" cy="240" r="70"/><circle class="k" cx="347" cy="226" r="50"/>
+<circle class="k" cx="807" cy="425" r="92"/><circle class="k" cx="807" cy="415" r="70"/><circle class="k" cx="807" cy="401" r="50"/>
+<circle class="k" cx="490" cy="438" r="108"/><circle class="k" cx="490" cy="418" r="98"/>
+<path class="k" d="M462 332Q490 324 518 332V376Q520 390 534 390H578Q588 418 578 442H534Q520 442 518 458V500Q490 508 462 500V458Q460 442 446 442H402Q392 418 402 390H446Q460 390 462 376Z"/>
+<path class="g" d="M490 340l15 27h-30zM490 490l15-27h-30zM409 416l27-15v30zM571 416l-27-15v30z"/>
+<circle class="k" cx="956" cy="186" r="41"/><text class="f" style="font-size:52px" x="956" y="204">Y</text>
+<circle class="k" cx="874" cy="256" r="41"/><text class="f" style="font-size:52px" x="874" y="274">X</text>
+<circle class="k" cx="1038" cy="266" r="41"/><text class="f" style="font-size:52px" x="1038" y="284">B</text>
+<circle class="k" cx="957" cy="332" r="41"/><text class="f" style="font-size:52px" x="957" y="350">A</text>
+<circle class="k" cx="650" cy="219" r="42"/><path class="g" d="M650 196l24 22h-6v20h-36v-20h-6z"/>
+<circle class="k" cx="537" cy="217" r="28"/><path class="l" d="M528 206h14v14h-14zM534 213h14v14h-14z"/>
+<circle class="k" cx="762" cy="217" r="28"/><path class="l" d="M750 207h24M750 217h24M750 227h24"/>
+<circle class="k" cx="592" cy="302" r="28"/><circle class="l" cx="592" cy="302" r="11"/>
+<circle class="k" cx="708" cy="302" r="28"/><text class="f" x="708" y="314">T</text>
+<path class="k" d="M611 598h12v11h-12zM633 598h12v11h-12zM654 598h12v11h-12zM676 598h12v11h-12z"/>
+</g>
+<path class="p" d="M530 207L500 175H380"/>
+<circle class="d" cx="530" cy="207" r="5"/>
+<text x="368" y="183" class="n e">LB <tspan class="c">BTN1_LB</tspan></text>
+<path class="p" d="M483 315H380"/>
+<text x="368" y="300" class="n e">Left stick</text>
+<text x="368" y="325" class="c e">REPORT_X, REPORT_Y</text>
+<text x="368" y="350" class="n e"><tspan class="s" style="font-weight:400">pressed in</tspan> <tspan class="c">BTN2_L3</tspan></text>
+<path class="p" d="M560 430H380"/>
+<text x="368" y="425" class="n e">D-pad</text>
+<text x="368" y="450" class="c e">REPORT_HAT &amp; HAT_MASK</text>
+<g transform="translate(262 520)"><circle r="50" class="k" style="stroke:#cbd5e1"/><g class="c m" style="font-size:18px"><text y="-28">0</text><text x="26" y="-15">1</text><text x="37" y="6">2</text><text x="26" y="27">3</text><text y="41">4</text><text x="-26" y="27">5</text><text x="-37" y="6">6</text><text x="-26" y="-15">7</text></g><text y="74" class="s m">released: above 7</text></g>
+<path class="p" d="M652 278V140H620"/>
+<text x="610" y="147" class="n e">View <tspan class="c">BTN2_VIEW</tspan></text>
+<path class="p" d="M787 278V140H820"/>
+<text x="830" y="147" class="n">Menu <tspan class="c">BTN2_MENU</tspan></text>
+<path class="p" d="M720 271V130"/>
+<text x="720" y="98" class="n m">Home</text><text x="720" y="122" class="s m">switches it on</text>
+<path class="p" d="M910 207L940 175H1080"/>
+<circle class="d" cx="910" cy="207" r="5"/>
+<text x="1092" y="183" class="n">RB <tspan class="c">BTN1_RB</tspan></text>
+<path class="p" d="M925 262L945 240H1080"/>
+<text x="1092" y="247" class="n">Y <tspan class="c">BTN1_Y</tspan></text>
+<path class="p" d="M978 325L990 310H1080"/>
+<text x="1092" y="317" class="n">B <tspan class="c">BTN1_B</tspan></text>
+<path class="p" d="M926 377L940 384H1080"/>
+<text x="1092" y="391" class="n">A <tspan class="c">BTN1_A</tspan></text>
+<path class="p" d="M864 341L876 356V400L886 424H1080"/>
+<text x="1092" y="431" class="n">X <tspan class="c">BTN1_X</tspan></text>
+<path class="p" d="M866 440L880 474H1080"/>
+<text x="1092" y="481" class="n">Right stick</text>
+<text x="1092" y="506" class="c">REPORT_Z, REPORT_RZ</text>
+<text x="1092" y="531" class="n"><tspan class="s" style="font-weight:400">pressed in</tspan> <tspan class="c">BTN2_R3</tspan></text>
+<text x="1092" y="572" class="s">sticks: 0 left or up, 255 right</text><text x="1092" y="596" class="s">or down, about 128 at rest</text>
+<path class="p" d="M755 363L748 372V575"/>
+<path class="p" d="M720 532V612"/>
+<text x="762" y="590" class="n">T</text><text x="782" y="590" class="s">auto-fire</text>
+<text x="720" y="638" class="n m">Lights</text><text x="720" y="662" class="s m">blinking: looking; steady: connected</text>
+
+<!-- the back -->
+<g transform="translate(426 740) scale(.45)">
+<path class="b" d="M490 88C465 72 445 62 425 64C370 70 290 100 262 130C245 150 240 165 228 195C205 230 190 250 175 290C130 400 80 520 60 610C48 680 48 700 55 750C65 800 110 860 135 880C150 892 175 892 190 880C250 845 300 750 370 625C385 595 410 582 450 582H856C896 582 921 595 936 625C1006 750 1056 845 1116 880C1131 892 1156 892 1171 880C1196 860 1241 800 1251 750C1258 700 1258 680 1246 610C1226 520 1176 400 1131 290C1116 250 1101 230 1078 195C1066 165 1061 150 1044 130C1016 100 936 70 881 64C861 62 841 72 816 88Z"/>
+<path class="k" d="M250 172Q310 146 380 156Q386 230 366 268Q330 330 270 320Q214 300 228 215Q232 190 250 172Z"/><path class="k" d="M250 172Q310 150 378 158Q382 225 356 260Q318 268 288 258Q252 236 250 172Z"/><path class="k" d="M288 130Q330 84 430 66Q450 64 490 90V148Q440 124 425 124Z"/>
+<path class="k" transform="matrix(-1 0 0 1 1306 0)" d="M250 172Q310 146 380 156Q386 230 366 268Q330 330 270 320Q214 300 228 215Q232 190 250 172Z"/><path class="k" transform="matrix(-1 0 0 1 1306 0)" d="M250 172Q310 150 378 158Q382 225 356 260Q318 268 288 258Q252 236 250 172Z"/><path class="k" transform="matrix(-1 0 0 1 1306 0)" d="M288 130Q330 84 430 66Q450 64 490 90V148Q440 124 425 124Z"/>
+<path class="l" d="M490 148H520Q540 160 546 196H760Q766 160 786 148H816M451 582V276H855V582"/>
+<circle class="k" cx="591" cy="127" r="16"/><rect class="k" x="613" y="135" width="80" height="23" rx="11"/>
+<rect class="k" x="596" y="482" width="114" height="34" rx="17"/><circle class="g" cx="693" cy="499" r="14"/>
+<g class="g m" style="font-size:36px"><text x="576" y="512">X</text><text x="636" y="554">S</text><text x="670" y="554">P</text><text x="732" y="512">D</text></g>
+<g class="g m" style="font-size:34px"><text x="318" y="220">RT</text><text x="988" y="220">LT</text></g></g>
+<text x="420" y="765" class="n e"><tspan class="s" style="font-weight:400">the back</tspan></text>
+<path class="p" d="M536 840H432"/>
+<text x="420" y="833" class="n e">RT <tspan class="c">REPORT_RT</tspan></text>
+<text x="420" y="858" class="s e">how far it is pulled, 0 to 255</text>
+<path class="p" d="M904 840H1008"/>
+<text x="1020" y="833" class="n">LT <tspan class="c">REPORT_LT</tspan></text>
+<text x="1020" y="858" class="s">how far it is pulled, 0 to 255</text>
+<path class="p" d="M692 790V722"/>
+<text x="720" y="712" class="n m">Pair <tspan class="s" style="font-weight:400">switches it on the first time, and off</tspan></text>
+<path class="p" d="M738 971V1050"/>
+<text x="720" y="1078" class="n m">Switch: on D</text><text x="720" y="1103" class="s m">for the rx44a</text>
+</svg>

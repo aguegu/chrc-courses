@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 900" font-family="system-ui, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>ShanWan Q36: its buttons, and their names in the code</title>
+<style>
+.l{fill:none;stroke:#334155;stroke-width:3;stroke-linejoin:round}
+.b{fill:#f8fafc;stroke:#334155;stroke-width:3;stroke-linejoin:round}
+.k{fill:#fff;stroke:#334155;stroke-width:3;stroke-linejoin:round}
+.p{fill:none;stroke:#0284c7;stroke-width:2}
+.d{fill:#0284c7}
+.g{fill:#334155}
+.f{font-size:34px;fill:#334155;text-anchor:middle}
+.n{font-size:23px;font-weight:600;fill:#0f172a}
+.c{font-size:20px;fill:#0369a1;font-family:ui-monospace,Menlo,Consolas,monospace}
+.s{font-size:19px;fill:#475569}
+.e{text-anchor:end}
+.m{text-anchor:middle}
+</style>
+<rect width="1280" height="900" rx="16" fill="#fff"/>
+<text x="673" y="46" class="n m" style="font-size:28px">ShanWan Q36</text>
+<text x="673" y="76" class="s m">no sticks: a D-pad and buttons. In blue, the names in inc/app.h</text>
+
+<!-- the pad from the front: traced from the maker's manual -->
+<g transform="translate(330 150) scale(.66)">
+  <path class="k" d="M140 128Q205 44 322 42H322V62Q205 70 118 162ZM898 128Q833 44 716 42V62Q833 70 920 162Z"/>
+  <path class="k" d="M322 42H388Q397 42 397 52V62H322ZM716 42H650Q641 42 641 52V62H716Z"/>
+  <rect class="b" x="78" y="61" width="882" height="460" rx="230"/>
+  <path class="k" d="M258 173H316Q323 173 323 180V253H396Q403 253 403 260V318Q403 325 396 325H323V398Q323 405 316 405H258Q251 405 251 398V325H178Q171 325 171 318V260Q171 253 178 253H251V180Q251 173 258 173Z"/>
+  <path class="g" d="M287 187l16 28h-32zM287 391l16-28h-32zM185 289l28-16v32zM389 289l-28-16v32z"/>
+  <circle class="k" cx="756" cy="192" r="45"/><circle class="k" cx="665" cy="284" r="45"/><circle class="k" cx="847" cy="284" r="45"/><circle class="k" cx="756" cy="375" r="45"/>
+  <g style="font-size:52px"><text class="f" style="font-size:52px" x="756" y="210">Y</text><text class="f" style="font-size:52px" x="665" y="302">X</text><text class="f" style="font-size:52px" x="847" y="302">B</text><text class="f" style="font-size:52px" x="756" y="393">A</text></g>
+  <path class="k" d="M471 381V419H420A19 19 0 0 1 420 381ZM567 381V419H618A19 19 0 0 0 618 381Z"/>
+  <path class="l" d="M430 400h24M587 400h24M599 388v24"/>
+  <circle class="k" cx="519" cy="400" r="33"/><path class="g" d="M519 380l22 20h-6v16h-32v-16h-6z"/>
+</g>
+
+<!-- pointers -->
+<path class="p" d="M460 189L430 150H330M561 181L536 130H330M784 181L809 130H910M885 189L895 150H910"/>
+<path class="p" d="M445 341H330M846 252L870 230H980M919 337H980M850 419L870 430H980M748 316L732 298"/>
+<path class="p" d="M618 428V540H330M673 436V566M727 428V540H910"/>
+<g class="d"><circle cx="460" cy="189" r="5"/><circle cx="561" cy="181" r="5"/><circle cx="784" cy="181" r="5"/><circle cx="885" cy="189" r="5"/><circle cx="445" cy="341" r="5"/></g>
+
+<text x="318" y="122" class="n e">L2 <tspan class="c">BTN2_LT</tspan></text>
+<text x="318" y="158" class="n e">L <tspan class="c">BTN1_LB</tspan></text>
+<text x="922" y="122" class="n">R2 <tspan class="c">BTN2_RT</tspan></text>
+<text x="922" y="158" class="n">R <tspan class="c">BTN1_RB</tspan></text>
+<text x="318" y="326" class="n e">D-pad</text>
+<text x="318" y="352" class="c e">REPORT_HAT &amp; HAT_MASK</text>
+<g transform="translate(212 430)">
+  <circle r="50" class="k" style="stroke:#cbd5e1"/>
+  <g class="c m" style="font-size:18px"><text y="-28">0</text><text x="26" y="-15">1</text><text x="37" y="6">2</text><text x="26" y="27">3</text><text y="41">4</text><text x="-26" y="27">5</text><text x="-37" y="6">6</text><text x="-26" y="-15">7</text></g>
+  <text y="74" class="s m">released: above 7</text>
+</g>
+<text x="992" y="237" class="n">Y <tspan class="c">BTN1_Y</tspan></text>
+<text x="992" y="345" class="n">B <tspan class="c">BTN1_B</tspan></text>
+<text x="992" y="438" class="n">A <tspan class="c">BTN1_A</tspan></text>
+<text x="734" y="288" class="n e">X <tspan class="c">BTN1_X</tspan></text>
+<text x="318" y="547" class="n e">− View <tspan class="c">BTN2_VIEW</tspan></text>
+<text x="922" y="547" class="n">+ Menu <tspan class="c">BTN2_MENU</tspan></text>
+<text x="673" y="590" class="n m">Home</text>
+<text x="673" y="614" class="s m">switches it on, after the first time. Not while playing: the light turns</text>
+<text x="673" y="638" class="s m">yellow (media keys) and the program hears nothing; press it again to go back</text>
+
+<!-- the edge facing the player -->
+<g transform="translate(330 90) scale(.66)">
+  <path class="k" d="M171 932V908Q210 910 251 914V908H323V914Q362 910 403 908V932ZM617 932V914Q660 906 702 914V932ZM709 932V914Q752 906 794 914V932ZM801 932V914Q844 906 886 914V932Z"/>
+  <rect class="b" x="78" y="932" width="882" height="145" rx="40"/>
+  <path class="l" d="M84 967H954"/>
+  <circle class="k" cx="250" cy="1021" r="12"/>
+  <rect class="k" x="340" y="990" width="76" height="34" rx="17"/><circle class="g" cx="378" cy="1007" r="15"/>
+  <rect class="k" x="494" y="1006" width="50" height="15" rx="7"/>
+  <circle class="k" cx="641" cy="1002" r="21"/>
+  <g style="font-size:28px" class="g m"><text x="324" y="1017">X</text><text x="432" y="1017">V</text><text x="378" y="1052">D</text></g>
+</g>
+<path class="p" d="M579 789V836H330M673 766V852M753 766V836H910"/>
+<text x="318" y="736" class="s e">the edge facing you</text>
+<text x="318" y="832" class="n e">Switch: on D</text>
+<text x="318" y="857" class="s e">for the rx44a</text>
+<text x="673" y="876" class="n m">Light: <tspan class="s" style="font-weight:400">red, connected</tspan></text>
+<text x="922" y="832" class="n">Pair</text>
+<text x="922" y="857" class="s">switches it on the first time, and off</text>
+</svg>
