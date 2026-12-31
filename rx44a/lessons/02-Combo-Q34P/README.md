@@ -1,21 +1,33 @@
-RX44A 小车：ShanWan Q34P 版
+RX44A: a car from a ShanWan Q34P
 ===
 
-一台舵机转向、单电机驱动的小车，用 ShanWan Q34P 手柄（D 档）遥控。
+A car with a servo to steer and one motor to drive, controlled by a Q34P, a
+Bluetooth gamepad with two sticks and two triggers.
 
-| 手柄 | 作用 |
+| Gamepad | What it does |
 | - | - |
-| 左摇杆 左右 | 转向，舵机 SM0 |
-| RT | 油门，电机 DM0 |
-| 按住 LB | 倒车 |
-| 按住 RB | 刹车 |
-| Y / A | 升 / 降一挡，共四挡：12%、25%、50%、100% |
-| View / Menu | 转向中位向左 / 向右微调 |
-| （连接断开） | 刹车，车轮回正 |
+| left stick, left / right | steers: servo SM0 |
+| RT | throttle: motor DM0 |
+| LB, held | reverse |
+| RB, held | brake |
+| Y / A | a gear up / down: 12, 25, 50 or 100 % of the throttle |
+| View / Menu | moves the steering's centre a little left / right |
+| (link lost) | brakes, wheels straight |
 
-按你的车修改 `app.c` 里的这几个值：
+The motor runs from the battery: on USB alone it doesn't turn. Try it first
+with the wheels off the ground, or taken off: the program starts as soon as
+it is flashed.
 
-  * `SERVO_STEER_SWING`：舵机中位两侧的行程，单位 0.01 ms。`80` 即 0.7 ~ 2.3 ms；普通舵机请先改为 `50`（1.0 ~ 2.0 ms）。
-  * `STEER_RATIO`：转向幅度，占行程的百分比，其余留给微调。
-  * `DRIVE_MAX`：最大油门，`120`（满值为 `127`），保护电机驱动。
-  * 转向反了，把 `loop()` 和 `onDisconnect()` 里的 `150 +` 都改成 `150 -`。
+**Pairing:** the gamepad's switch on **D**; the first time, switch it on with
+its pair button, later with Home.
+
+**To suit your car**, in `src/app.c`:
+
+  * `SERVO_STEER_SWING`: how far the servo goes either side of its centre, in
+    0.01 ms. **Start with `50`** (1.0 to 2.0 ms) for an ordinary servo; the
+    `80` here (0.7 to 2.3 ms) is for one that takes more.
+  * `STEER_RATIO`: how much of that the stick uses, in percent. The rest is
+    left for View and Menu.
+  * `DRIVE_MAX`: the most throttle, `120` of 127, to spare the motor driver.
+  * Steering the wrong way: change `150 +` to `150 -` in both `loop()` and
+    `onDisconnect()`.

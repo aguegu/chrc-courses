@@ -1,15 +1,24 @@
-RX44A 履带车：ShanWan Q36 版
+RX44A: four motors from a ShanWan Q36
 ===
 
-用 ShanWan Q36 迷你手柄（D 档）遥控四路电机。Q36 没有摇杆，用十字键开车。
+The Q36 is a small Bluetooth gamepad with no sticks, so its D-pad drives. This
+suits a tracked vehicle, or any with a motor on each side.
 
-| 手柄 | 作用 |
+| Gamepad | What it does |
 | - | - |
-| 十字键 上 / 下 | 前进 / 后退，电机 DM0（左）、DM1（右） |
-| 十字键 左 / 右 | 原地转向 |
-| 十字键 斜方向 | 边走边转 |
-| 按住 Y / A | 电机 DM2 正转 / 反转 |
-| 按住 B / X | 电机 DM3 正转 / 反转 |
-| （连接断开） | 四路电机停转 |
+| D-pad up / down | forward / back: motors DM0 (left) and DM1 (right) |
+| D-pad left / right | turns on the spot |
+| D-pad diagonals | turns while driving |
+| Y / A, held | motor DM2 one way / the other |
+| B / X, held | motor DM3 one way / the other |
+| (link lost) | all four motors stop |
 
-`DRIVE_SPEED`、`YA_SPEED`、`BX_SPEED` 是各电机的速度（最大 `127`）。DM2 或 DM3 转反了，把对应的速度改成负数。
+The motors run from the battery: on USB alone they don't turn. Try it first
+with the wheels off the ground, or taken off: the program starts as soon as
+it is flashed.
+
+**Pairing:** the gamepad's switch on **D**; the first time, switch it on with
+its pair button, later with Home.
+
+**To change:** `DRIVE_SPEED`, `YA_SPEED` and `BX_SPEED` in `src/app.c` are the
+speeds, up to 127. If DM2 or DM3 turns the wrong way, make its speed negative.

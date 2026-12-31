@@ -1,8 +1,36 @@
-RX44A 空白程序
+RX44A: a blank program
 ===
 
-`rx44a` 是蓝牙接收机，直接连蓝牙手柄（如 ShanWan Q34P），用 USB-C 刷写。
+The rx44a makes things remote controlled: a car, a crane, a robot arm, a puppet.
+It connects to a Bluetooth gamepad, such as the ShanWan Q34P, and drives up to
+four motors and four servos, with lights and sound if you like. Your program
+decides which stick or button does what.
 
-这是一个空白程序，从这里开始写你自己的：可用的函数见 `app.h`。手柄各个字节和按键的名字，见 `01-Q36` 和 `02-Combo-Q34P` 的 `app.h`。
+⚠️ **A program starts as soon as it is flashed.** Try new ones where nothing can
+drive off or hit anything: wheels off the ground, or taken off.
 
-⚠️ 插 USB-C 之前，先断开电池，两边不能同时供电。
+This lesson is empty, a place to start your own. The board calls these three
+functions in `src/app.c`:
+
+| Function | When |
+| - | - |
+| `setup()` | once, at power-on |
+| `loop()` | each time something on the gamepad changes |
+| `onDisconnect()` | the gamepad is switched off or out of range: stop everything here |
+
+A first try: a servo on SM0 that follows the left stick, and returns to its
+centre when the gamepad is gone.
+
+```
+void setup() { setServo(0, 150); }
+
+void loop() { setServo(0, 100 + getReport(0) * 100 / 255); }
+
+void onDisconnect() { setServo(0, 150); }
+```
+
+`getReport(0)` is the left stick, 0 at the left and 255 at the right. A servo
+takes 100 to 200, with 150 in the middle.
+
+All the functions are in `inc/app.h`. The names of the gamepad's other bytes
+and buttons are in the `app.h` of `01-Q36` and `02-Combo-Q34P`.
