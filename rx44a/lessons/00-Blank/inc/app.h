@@ -40,44 +40,16 @@
 // Public API
 // ===========================================================================
 
-// The gamepad report: the bytes...
+// The bytes in a gamepad's report
 #define REPORT_LEN 10
-#define REPORT_X 0        // left stick, horizontal: 0 left, 255 right
-#define REPORT_Y 1        // left stick, vertical: 0 up, 255 down
-#define REPORT_Z 2        // right stick, horizontal: 0 left, 255 right
-#define REPORT_RZ 3       // right stick, vertical: 0 up, 255 down
-#define REPORT_HAT 4      // the D-pad, low 4 bits (HAT_MASK)
-#define REPORT_BUTTONS1 5 // buttons 1-8 (the BTN1_ masks)
-#define REPORT_BUTTONS2 6 // buttons 9-16 (the BTN2_ masks)
-#define REPORT_RT 7 // RT, analog (HID's Accelerator): 0 released, 255 pulled
-#define REPORT_LT 8 // LT, analog (HID's Brake): 0 released, 255 pulled
-// ...the hat: 0 up, 1 up-right, 2 right .. 7 up-left, above 7 at rest
-#define HAT_MASK 0x0F
-#define HAT_REST 0x0F
-// ...and the buttons, by the ShanWan Q34P's names: in REPORT_BUTTONS1
-#define BTN1_A 0x01
-#define BTN1_B 0x02
-#define BTN1_X 0x08
-#define BTN1_Y 0x10
-#define BTN1_LB 0x40
-#define BTN1_RB 0x80
-// in REPORT_BUTTONS2
-#define BTN2_LT 0x01 // LT pressed (with REPORT_LT's analog value)
-#define BTN2_RT 0x02 // RT pressed (with REPORT_RT's)
-#define BTN2_VIEW 0x04
-#define BTN2_MENU 0x08
-#define BTN2_L3 0x20 // the left stick pressed
-#define BTN2_R3 0x40 // the right stick pressed
 
 /**
- * Read a byte of the gamepad's latest report, as it came (the ShanWan
- * layout: the REPORT_ bytes above).
+ * Read a byte of the gamepad's latest report, as it came. What each byte
+ * means is the gamepad's; the screen's first two rows show the report.
  *
  * @param index Byte index (0 to REPORT_LEN - 1; beyond it reads 0)
- * @return The byte: a stick or trigger 0-255 (sticks ~128 at center); the
- * hat in its low 4 bits; the buttons as bits (e.g. getReport(REPORT_BUTTONS1)
- * & BTN1_A). Until the first report, the sticks centred and the rest 0. The
- * receiver owns any centering, deadzone, scaling, or mixing.
+ * @return The byte, 0-255. The receiver owns any centering, deadzone,
+ * scaling, or mixing.
  */
 uint8_t getReport(uint8_t index);
 
@@ -88,9 +60,8 @@ uint8_t getReport(uint8_t index);
  * variable that loop() reads), or to show the link is back.
  *
  * @param name The pad's name, as the pad gives it (its GAP Device Name, up
- * to 19 characters) and as the screen's row 2 shows it: e.g.
- * "GamepadSpace-Q34P", "Q36 for Android", "tx6a4d"; "" for a pad without
- * one. Compare it with strcmp(name, "tx6a4d") == 0.
+ * to 19 characters) and as the screen's row 2 shows it;
+ * "" for a pad without one. Compare it with strcmp().
  */
 void onConnect(const char *name);
 
@@ -183,10 +154,10 @@ void onDisconnect();
 
 /**
  * Called 32 times a second (every 31.25 ms), whether reports arrive or
- * not: a pad sends one only when something on it changes (the ShanWan Q34P
- * none at rest), so loop() can't keep time. Implement for anything timed,
- * such as blinking a light. Runs on the same task as loop(): set outputs
- * here with setMotor() and setServo() as there.
+ * not: a pad sends one only when something on it changes, so loop() can't
+ * keep time. Implement for anything timed, such as blinking a light. Runs
+ * on the same task as loop(): set outputs here with setMotor() and
+ * setServo() as there.
  */
 void tick();
 
