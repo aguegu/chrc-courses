@@ -210,34 +210,17 @@ Still unclear? Ask the board: Debugging, below.
 ## Debugging
 
 There is no console or `printf`, but the board answers questions over USB
-while the program runs, with the battery on too. It isn't a serial port. Put
-this in a folder **outside** the workspace, as `ask.mjs`, run `npm i usb`
-there (Node 20 or later), then `node ask.mjs AT+PAD AT+MOTORS`:
+while the program runs, with the battery on too. It isn't a serial port. Ask
+with the devkit (the workspace's AGENTS.md gives its command), several
+questions at once:
 
-```js
-import { WebUSB } from 'usb';
-const d = (await new WebUSB({ allowAllDevices: true }).getDevices())
-  .find(d => d.productName === 'rx44a');
-if (!d) throw new Error('no rx44a on USB, or it is in bootdfu');
-const req = (request, value = 0) =>
-  ({ requestType: 'vendor', recipient: 'interface', request, value, index: 0 });
-await d.open();
-await d.claimInterface(0);
-await d.controlTransferOut(req(1, 1)); // open
-for (const cmd of process.argv.slice(2)) {
-  await d.controlTransferOut(req(2), new TextEncoder().encode(`${cmd}\r\n`));
-  let text = '';
-  for (const end = Date.now() + 1000; Date.now() < end && !/(OK|ERROR)\r\n$/.test(text);)
-    text += new TextDecoder().decode((await d.controlTransferIn(req(3), 64)).data);
-  console.log(cmd, text.trim().split(/\s+/).join(' ') || 'no answer');
-}
-await d.controlTransferOut(req(1, 0)); // close
-await d.close();
-process.exit(0);
+```
+devkit ask AT+PAD AT+MOTORS
 ```
 
-An answer is hex, then `OK`; numbers of more than one byte have the low byte
-first. `ERROR`: the board doesn't know the command.
+Each answer is hex (`answer`) with `OK` (`result`); numbers of more than
+one byte have the low byte first. `ERROR`: the board doesn't know the
+command.
 
 | Ask | Answer |
 |---|---|
