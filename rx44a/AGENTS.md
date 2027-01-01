@@ -179,5 +179,66 @@ which motor and servo connector does what.
 | a motor creeps with the stick released | a larger dead zone (`centered()` in `02-Combo-Q34P`) |
 | something stops while a button is held | it's in `loop()`; move it to `tick()` |
 
-A program has no console: the screen shows the gamepad and the link, not
-your variables.
+Still unclear? Ask the board: Debugging, below.
+
+## Debugging
+
+There is no console or `printf`, but the board answers questions over USB
+while the program runs, with the battery on too. It isn't a serial port. Put
+this in a folder **outside** the workspace, as `ask.mjs`, run `npm i usb`
+there (Node 20 or later), then `node ask.mjs AT+PAD AT+MOTORS`:
+
+```js
+import { WebUSB } from 'usb';
+const d = (await new WebUSB({ allowAllDevices: true }).getDevices())
+  .find(d => d.productName === 'rx44a');
+if (!d) throw new Error('no rx44a on USB, or it is in bootdfu');
+const req = (request, value = 0) =>
+  ({ requestType: 'vendor', recipient: 'interface', request, value, index: 0 });
+await d.open();
+await d.claimInterface(0);
+await d.controlTransferOut(req(1, 1)); // open
+for (const cmd of process.argv.slice(2)) {
+  await d.controlTransferOut(req(2), new TextEncoder().encode(`${cmd}\r\n`));
+  let text = '';
+  for (const end = Date.now() + 1000; Date.now() < end && !/(OK|ERROR)\r\n$/.test(text);)
+    text += new TextDecoder().decode((await d.controlTransferIn(req(3), 64)).data);
+  console.log(cmd, text.trim().split(/\s+/).join(' ') || 'no answer');
+}
+await d.controlTransferOut(req(1, 0)); // close
+await d.close();
+process.exit(0);
+```
+
+An answer is hex, then `OK`; numbers of more than one byte have the low byte
+first. `ERROR`: the board doesn't know the command.
+
+| Ask | Answer |
+|---|---|
+| `AT+VERSION` | the firmware scaffold's version: `010801` is 1.8.1. `ERROR`: 1.7.6. No answer at all: older |
+| `AT+PAD` | the gamepad's link. Byte 0: 0 looking for one, 1 connecting, 2 pairing, 3 reading its buttons, 4 ready. Bytes 2-7: its address. Byte 15: signal in dBm, signed (`7F` none). Bytes 24-27: reports received, which grow while it's used |
+| `AT+REPORT` | the gamepad's last report, as it sent it |
+| `AT+MOTORS` | what the program last set DM0-DM3 to, a signed byte each: `81` is -127 |
+| `AT+SERVOS` | what it last set SM0-SM3 to, a byte each |
+| `AT+PULSES` | the servos' pulses now, in microseconds, two bytes each; 0 isn't a servo |
+| `AT+SCREEN=00` to `=03` | a row of the screen, 16 characters, also with no screen fitted |
+| `AT+PAIR` | opens the 30 s pairing window, as the boot button does. It ends the link to the present gamepad |
+
+**Find where it breaks**, in this order, with the person holding the control
+in question:
+
+1. `AT+PAD`: byte 0 is 4, and the reports grow? If not, it's the gamepad or
+   the pairing, not the program.
+2. `AT+REPORT`: does it change with that control? If not, it's the wrong mode
+   on the gamepad, or another control.
+3. `AT+MOTORS`, `AT+SERVOS`: the value you meant? If not, it's in your code.
+4. All right so far, and nothing moves: the battery, the connector, the part.
+
+**To see one of your own variables**, give it to a motor connector with
+**nothing plugged in**, `setMotor(DM3, value)` (-127 to 127), and read it back
+with `AT+MOTORS`. Take it out again afterwards.
+
+**A known fault, not your program's:** before version 1.8.1 a board could stop
+finding gamepads after minutes or hours: the gamepad on, `AT+PAD` staying at
+0, all else working. Build the project again and flash it. Switching the
+board off and on helps until then.
