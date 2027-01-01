@@ -18,6 +18,11 @@ functions in `src/app.c`:
 | `loop()` | each time something on the gamepad changes |
 | `onDisconnect()` | the gamepad is switched off or out of range: stop everything here |
 
+`loop()` isn't called while a stick or button is held still. For anything timed,
+or that goes on while a button is held, add a fourth function, `void tick()`. The
+board calls it 32 times a second, with or without a gamepad, so stop what it moves
+in `onDisconnect()` too.
+
 A first try: a servo on SM0 that follows the left stick, and returns to its
 centre when the gamepad is gone.
 

@@ -26,8 +26,8 @@ its pair button, later with Home.
 **To suit your car**, in `src/app.c`:
 
   * `SERVO_STEER_SWING`: how far the servo goes either side of its centre, in
-    0.01 ms. **Start with `50`** (1.0 to 2.0 ms) for an ordinary servo; the
-    `80` here (0.7 to 2.3 ms) is for one that takes more.
+    0.01 ms. `50` (1.0 to 2.0 ms) suits an ordinary servo. One made for more
+    can take up to `80` (0.7 to 2.3 ms); too much, and it hums and gets hot.
   * `STEER_RATIO`: how much of that the stick uses, in percent. The rest is
     left for View and Menu.
   * `DRIVE_MAX`: the most throttle, `120` of 127, to spare the motor driver.
