@@ -15,23 +15,18 @@ functions in `src/app.c`:
 | Function | When |
 | - | - |
 | `setup()` | once, at power-on |
-| `loop()` | each time something on the gamepad changes |
-| `onDisconnect()` | the gamepad is switched off or out of range: stop everything here |
+| `loop()` | 50 times a second, with a gamepad or without |
+| `onDisconnect()` | once, when the gamepad is switched off or out of range |
 
-`loop()` isn't called while a stick or button is held still. For anything timed,
-or that goes on while a button is held, add a fourth function, `void tick()`. The
-board calls it 32 times a second, with or without a gamepad, so stop what it moves
-in `onDisconnect()` too.
+When the gamepad is gone, its sticks read as centred and its buttons as not
+pressed, so what follows them in `loop()` stops by itself. `onDisconnect()` is for
+the rest: ending a sequence, or a speed you keep in a variable.
 
 A first try: a servo on SM0 that follows the left stick, and returns to its
 centre when the gamepad is gone.
 
 ```
-void setup() { setServo(0, 150); }
-
 void loop() { setServo(0, 100 + getReport(0) * 100 / 255); }
-
-void onDisconnect() { setServo(0, 150); }
 ```
 
 `getReport(0)` is the left stick, 0 at the left and 255 at the right. A servo

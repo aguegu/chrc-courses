@@ -3,8 +3,8 @@
 // Once, at power-on
 void setup() {}
 
-// Each time the gamepad sends a report
+// 50 times a second, with a gamepad or without
 void loop() {}
 
-// The gamepad's link lost: stop here whatever loop() moves
+// The gamepad's link lost: getReport() is back at rest, nothing pressed
 void onDisconnect() {}

@@ -76,14 +76,15 @@
  * @param index Byte index (0 to REPORT_LEN - 1; beyond it reads 0)
  * @return The byte: a stick or trigger 0-255 (sticks ~128 at center); the
  * hat in its low 4 bits; the buttons as bits (e.g. getReport(REPORT_BUTTONS1)
- * & BTN1_A). Until the first report, the sticks centred and the rest 0. The
- * receiver owns any centering, deadzone, scaling, or mixing.
+ * & BTN1_A). At rest (the sticks centred, nothing pressed) until the first
+ * report and once the link is lost. The receiver owns any centering,
+ * deadzone, scaling, or mixing.
  */
 uint8_t getReport(uint8_t index);
 
 /**
  * Called when a pad is linked and ready, on every link (the first and each
- * reconnect after onDisconnect()), just before its first report runs loop().
+ * reconnect after onDisconnect()), just before its first report.
  * Implement to set up a mapping of your own per pad (keep a code for it in a
  * variable that loop() reads), or to show the link is back.
  *
@@ -162,33 +163,27 @@ uint8_t getServo(uint8_t index);
 void setup();
 
 /**
- * Main application loop function called each time a report arrives from the
- * paired gamepad (a pad sends one when anything on it changes).
+ * Called 50 times a second (every 20 ms), with a gamepad or without, just
+ * before the motors and servos are refreshed.
  *
- * Implement this function to map the received report (via getReport())
- * to motor and servo outputs (using setMotor() and setServo()).
- *
- * After loop() completes, the firmware updates all motor and servo outputs
- * based on the values set during this execution.
+ * Implement this function to map the gamepad's report (getReport()) to motor
+ * and servo outputs (setMotor() and setServo()), and for anything that
+ * changes by itself: a light blinking, a servo creeping on, a motor speeding
+ * up. 50 calls are a second. A button held reads as pressed on every call:
+ * to act once a press, compare with the last call's. Return quickly, never
+ * wait.
  */
 void loop();
 
 /**
- * Called when the gamepad's link is lost: switched off, or out of range (no
- * packet for the link's supervision timeout, 1 s). Implement to put
- * actuators into a safe state (e.g. zero motors, center servos). The pad's
- * next report runs loop() again.
+ * Called once when the gamepad's link is lost: switched off, or out of range
+ * (no packet for the link's supervision timeout, 1 s). By then getReport()
+ * is back at rest (the sticks centred, nothing pressed), and loop() runs on
+ * with that: motors that follow a stick or a button stop by themselves.
+ * Implement to end what isn't the gamepad's position: a sequence, a speed
+ * kept in a variable.
  */
 void onDisconnect();
-
-/**
- * Called 32 times a second (every 31.25 ms), whether reports arrive or
- * not: a pad sends one only when something on it changes (the ShanWan Q34P
- * none at rest), so loop() can't keep time. Implement for anything timed,
- * such as blinking a light. Runs on the same task as loop(): set outputs
- * here with setMotor() and setServo() as there.
- */
-void tick();
 
 /**
  * Play an audio file on the attached MP3 module.

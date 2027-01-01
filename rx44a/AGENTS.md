@@ -69,7 +69,7 @@ What there is to build with:
 - **Battery:** a 2S lithium pack, 7.4 V (8.4 V full), and no other. The board
   doesn't charge it or measure it.
 
-The gamepad isn't needed all the time: `tick()` runs without one, so a
+The gamepad isn't needed all the time: `loop()` runs without one, so a
 program can also play a sequence by itself, or finish one a button started.
 
 **Its limits.** Say so early if an idea needs one of these:
@@ -98,20 +98,23 @@ can be connected at the same time.
 3. **Start gently:** a motor at about 30 of 127, a servo near its centre
    (150; 100 to 200 suits an ordinary one). Beyond its end a servo hums and
    gets hot.
-4. **Every program that moves something needs `onDisconnect()`.** Without
-   it, motors keep their last speed when the gamepad switches off. Test it:
-   gamepad off, all must be safe.
+4. **Losing the gamepad must stop it.** Its sticks then read as centred and
+   its buttons as not pressed, so motors that follow them stop. A speed kept
+   in a variable, or a sequence, goes on: end it in `onDisconnect()`. Test
+   it: gamepad off, all must be safe.
 5. **To stop it:** the gamepad off, or the battery off.
 
 ## Easy to get wrong
 
-- **`loop()` is not Arduino's.** It runs only when something on the gamepad
-  changes. A stick or button held still sends nothing: anything timed, or
-  "while the button is held", goes in `tick()`.
-- **Never wait.** There is no `delay()`, and a long loop drops the gamepad.
-  Return quickly, and count ticks.
-- **`tick()` runs on after the link is lost**, and `getReport()` still gives
-  the last report: have `onDisconnect()` set a flag that stops it.
+- **`loop()` runs 50 times a second,** with a gamepad or without, just before
+  the motors and servos are refreshed. 50 calls are a second. A button held
+  reads as pressed on every call: to act once a press, compare with the last
+  call's, as `02-Combo-Q34P` does with Y and A.
+- **Never wait.** There is no `delay()`, and a long `loop()` drops the
+  gamepad. Return quickly, and count calls.
+- **What `onDisconnect()` sets, the next `loop()` can undo** 20 ms later. To
+  hold something, a brake for example, have `loop()` return while no gamepad
+  is connected: `connected` in `02-Combo-Q34P`.
 - **`setMotor()` with 128 becomes -128, the brake.** The lessons stay within
   120, to spare the motor driver. A motor reversed at speed brakes by itself
   for about 0.15 s first.
@@ -124,6 +127,26 @@ can be connected at the same time.
   the names from `01-Q36`'s or `02-Combo-Q34P`'s. Another make of gamepad may
   order them differently: the screen's first two rows show the bytes live,
   so the person can press things and read out what changes.
+
+**Something that changes by itself,** here a motor that speeds up and slows
+down gently, in a second:
+
+```c
+static int8_t speed;
+
+void loop() { // each call, 2 closer to the trigger
+  int8_t target = getReport(REPORT_RT) * 100 / 255;
+  if (speed < target - 1)
+    speed += 2;
+  else if (speed > target + 1)
+    speed -= 2;
+  else
+    speed = target;
+  setMotor(0, speed);
+}
+
+void onDisconnect() { speed = 0; } // at once, not gently
+```
 
 ## Building
 
@@ -165,7 +188,10 @@ lessons for a tank, a forklift, an excavator, a mine truck and a tracked
 loader, at https://github.com/aguegu/chrc-courses/tree/main/rx4mx-ble/lessons
 (READMEs in Chinese). Their `src/app.c` uses the same functions and gamepad
 names, so the mixing carries over; keep the rx44a's own `app.h`, and check
-which motor and servo connector does what.
+which motor and servo connector does what. There, `loop()`
+runs only when something on the gamepad changes, and a `tick()` runs 32 times
+a second. The rx44a has no `tick()`: move what it does into `loop()`, and
+change what counts ticks.
 
 ## When it doesn't work
 
@@ -177,7 +203,7 @@ which motor and servo connector does what.
 | motors dead, servos fine | the battery |
 | something moves the wrong way | negate a motor's value; mirror a servo's around 150 |
 | a motor creeps with the stick released | a larger dead zone (`centered()` in `02-Combo-Q34P`) |
-| something stops while a button is held | it's in `loop()`; move it to `tick()` |
+| one press counts many times | `loop()` sees it on every call: act only when it changes |
 
 Still unclear? Ask the board: Debugging, below.
 
@@ -235,7 +261,7 @@ in question:
 4. All right so far, and nothing moves: the battery, the connector, the part.
 
 **To see one of your own variables**, give it to a motor connector with
-**nothing plugged in**, `setMotor(DM3, value)` (-127 to 127), and read it back
+**nothing plugged in**, `setMotor(3, value)` (-127 to 127), and read it back
 with `AT+MOTORS`. Take it out again afterwards.
 
 **A known fault, not your program's:** before version 1.8.1 a board could stop

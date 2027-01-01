@@ -47,11 +47,18 @@ static const uint8_t gears[] = {12, 25, 50, 100};
 #define GEARS (sizeof gears / sizeof gears[0])
 
 static int8_t trim;          // the centre's bias, in steps of 0.01 ms
-static uint8_t buttons2Last; // REPORT_BUTTONS2 at the last report
+static uint8_t buttons2Last; // REPORT_BUTTONS2 at the last loop()
 static uint8_t gear;         // gears[]' index, kept through a lost link
-static uint8_t buttons1Last; // REPORT_BUTTONS1 at the last report
+static uint8_t buttons1Last; // REPORT_BUTTONS1 at the last loop()
+static bool connected;       // a gamepad is there
 
+void onConnect(const char *name) { connected = true; }
+
+// 50 times a second
 void loop() {
+  if (!connected) // the car stays braked, as onDisconnect() left it
+    return;
+
   // steering: 1.5 ms centred, the stick's left a shorter pulse (its X is 0
   // at the left): about 1.1 ms full left to 1.9 ms full right
   // View and Menu step the centre once a press (on its edge), in the
@@ -93,8 +100,9 @@ void loop() {
 
 // The pad's link lost (switched off, or out of range: nothing heard for the
 // link's supervision timeout): the car braked and its wheels straight, until
-// the pad's next report runs loop() again
+// a pad is back
 void onDisconnect() {
+  connected = false;
   setMotor(MOTOR_DRIVE, BRAKE);
   setServo(SERVO_STEER, 150 + trim);
 }

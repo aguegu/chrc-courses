@@ -8,7 +8,7 @@
 //                 the spot, the diagonals curving
 //   Y / A      -> DM2: held, one way / the other; released, it stops
 //   B / X      -> DM3: held, one way / the other; released, it stops
-//   link lost  -> every motor stopped
+//   link lost  -> every motor stopped: the report reads as nothing pressed
 // DM1 is negated for mirrored wiring (two motors facing opposite ways).
 
 #define MOTOR_LEFT 0  // DM0
@@ -50,6 +50,7 @@ static void dpad(int16_t *throttle, int16_t *turn) {
   *turn = x < 0x40 ? -FULL : x > 0xC0 ? FULL : 0;
 }
 
+// 50 times a second
 void loop() {
   // the arcade mix: throttle and turn added on one side,
   // taken away on the other, scaled back by the larger when that passes
@@ -68,13 +69,4 @@ void loop() {
   uint8_t buttons = getReport(REPORT_BUTTONS1);
   setMotor(MOTOR_YA, twoButtons(buttons, BTN1_Y, BTN1_A, YA_SPEED));
   setMotor(MOTOR_BX, twoButtons(buttons, BTN1_B, BTN1_X, BX_SPEED));
-}
-
-// The pad's link lost (switched off, out of range): every motor stopped
-// until the pad's next report
-void onDisconnect() {
-  setMotor(MOTOR_LEFT, 0);
-  setMotor(MOTOR_RIGHT, 0);
-  setMotor(MOTOR_YA, 0);
-  setMotor(MOTOR_BX, 0);
 }
