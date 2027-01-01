@@ -168,8 +168,12 @@ A program is `src/` and `inc/`; the site adds the rest of the firmware (the
    the first gamepad it hears and remembers it, also after a flash.
 3. From then on, switch it on with **Home**. The pair button would make it a
    stranger again.
-4. For another gamepad: click the board's boot button, then switch the new
-   one on within 30 seconds.
+4. For another gamepad, or one that no longer connects: click the board's
+   boot button, then switch it on with its pair button within 30 seconds. The
+   rx44a remembers only the last one.
+
+The board's LED blinks while no gamepad is connected, and stays on once one
+is.
 
 ## The lessons
 
