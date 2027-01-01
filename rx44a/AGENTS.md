@@ -182,6 +182,7 @@ is.
 | `00-Blank` | empty functions: where to start your own |
 | `01-Q36` | four motors from the Q36, two of them driving |
 | `02-Combo-Q34P` | a car from the Q34P: steering, throttle, gears, brake, trim |
+| `10-SelfTest` | not a step but a tool: each connector moved in turn, no gamepad, to find a broken part |
 
 `01` and `02` are for different gamepads, not steps of one another. They are
 vehicles, but the parts serve anything: a stick that sets a servo, a button
@@ -205,6 +206,7 @@ change what counts ticks.
 | the new program hangs, the board is gone from USB | battery off and USB unplugged; hold the boot button, plug USB in, **keep holding for over 10 seconds**: it shows up as `bootdfu`. Flash a working program |
 | the gamepad doesn't connect | its switch on D; Pairing, above |
 | motors dead, servos fine | the battery |
+| one motor or servo dead | "Is a part broken?", below |
 | something moves the wrong way | negate a motor's value; mirror a servo's around 150 |
 | a motor creeps with the stick released | a larger dead zone (`centered()` in `02-Combo-Q34P`) |
 | one press counts many times | `loop()` sees it on every call: act only when it changes |
@@ -235,6 +237,8 @@ command.
 | `AT+SERVOS` | what it last set SM0-SM3 to, a byte each |
 | `AT+PULSES` | the servos' pulses now, in microseconds, two bytes each; 0 isn't a servo |
 | `AT+SCREEN=00` to `=03` | a row of the screen, 16 characters, also with no screen fitted |
+| `AT+TASKS` | four numbers of 4 bytes. The first is `loop()`'s calls since the board started: divided by 50, seconds. Smaller than the last time: it restarted |
+| `AT+RESETCAUSE` | why it last started: `00` a program (after a flash), `01` power, `03` its reset pin |
 | `AT+PAIR` | opens the 30 s pairing window, as the boot button does. It ends the link to the present gamepad |
 
 **Find where it breaks**, in this order, with the person holding the control
@@ -246,10 +250,34 @@ in question:
    on the gamepad, or another control.
 3. `AT+MOTORS`, `AT+SERVOS`: the value you meant? If not, it's in your code.
 4. All right so far, and nothing moves: the battery, the connector, the part.
+   "Is a part broken?", below.
 
 **To see one of your own variables**, give it to a motor connector with
 **nothing plugged in**, `setMotor(3, value)` (-127 to 127), and read it back
 with `AT+MOTORS`. Take it out again afterwards.
+
+## Is a part broken?
+
+A motor driver can burn out, a wire break, a servo strip its gears. The board
+can't tell: nothing on it measures a motor's current or movement, or the
+battery. So a person has to look, and you can't conclude "the driver is
+burnt" from the board's answers alone. To find out, with them:
+
+1. **Ask first:** anything hot, smelling burnt or smoking? Battery off, and
+   stop there.
+2. Say what is about to move, and have them make it safe. Keep their own
+   program, then build and flash `10-SelfTest` (battery on).
+3. Ask what they saw at each connector's turn, and compare it with the tables
+   in its README. While it runs, `AT+MOTORS` and `AT+SERVOS` show whose turn
+   it is, and that the program does its part.
+4. **Have them swap** a motor that works with the one that doesn't, battery
+   off while they do. The fault stays with the connector: its driver. It
+   moves with the motor: the motor or its wire. Only this tells them apart.
+5. If `AT+TASKS` shows a restart each time one connector has its turn, that
+   part pulls the power down: a short, a blocked motor or a weak battery.
+   USB can hide this, by keeping the chip powered.
+6. Flash their own program again. With a dead driver, move the motor to a
+   free connector and change its number.
 
 **A known fault, not your program's:** before version 1.8.1 a board could stop
 finding gamepads after minutes or hours: the gamepad on, `AT+PAD` staying at

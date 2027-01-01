@@ -1,0 +1,266 @@
+#ifndef APP_H
+#define APP_H
+
+#include <stdint.h>
+#include <stdlib.h>
+#include <stdbool.h>
+
+// ===========================================================================
+// Layer 1 — Board survey
+// ---------------------------------------------------------------------------
+// Answer one question about your board; everything else is derived below.
+//
+// The PCB has four servo headers: SM0 SM1 SM2 SM3. The neopixels' socket
+// (RGB) shares SM3's line, so with a strip on it SM3 isn't a servo. Whatever
+// headers are left over become your servo channels. The motors, the MP3
+// module (its own socket) and the screen share no pins: all are always
+// there.
+// ===========================================================================
+
+// 1 = neopixels on the RGB socket (SM3's line); 0 = SM3 is a servo
+#define NEO_ON_SM3 0
+
+// ===========================================================================
+// Layer 2 — Derived configuration (generated from the survey; don't edit)
+// ---------------------------------------------------------------------------
+//   neo  servos
+//    no  SM0 SM1 SM2 SM3 (4)
+//   yes  SM0 SM1 SM2     (3)
+// ===========================================================================
+
+// Four headers minus the one the neopixels claim.
+#define SERVO_COUNT (4 - NEO_ON_SM3)
+
+// Which SM headers are servos: each entry holds its own SM label, or 0xFF if
+// the header is claimed by a module. main.c compacts this to a servoTargets
+// slot (the header's rank among the servos).
+#define SM_SLOTS {0, 1, 2, NEO_ON_SM3 ? 0xFF : 3}
+
+// ===========================================================================
+// Public API
+// ===========================================================================
+
+// The bytes in a gamepad's report
+#define REPORT_LEN 10
+
+/**
+ * Read a byte of the gamepad's latest report, as it came. What each byte
+ * means is the gamepad's; the screen's first two rows show the report.
+ *
+ * @param index Byte index (0 to REPORT_LEN - 1; beyond it reads 0)
+ * @return The byte, 0-255. At rest (the sticks centred, nothing pressed)
+ * until the first report and once the link is lost. The receiver owns any
+ * centering, deadzone, scaling, or mixing.
+ */
+uint8_t getReport(uint8_t index);
+
+/**
+ * Called when a pad is linked and ready, on every link (the first and each
+ * reconnect after onDisconnect()), just before its first report.
+ * Implement to set up a mapping of your own per pad (keep a code for it in a
+ * variable that loop() reads), or to show the link is back.
+ *
+ * @param name The pad's name, as the pad gives it (its GAP Device Name, up
+ * to 19 characters) and as the screen's row 2 shows it;
+ * "" for a pad without one. Compare it with strcmp().
+ */
+void onConnect(const char *name);
+
+/**
+ * onConnect()'s older name, still called when a Project defines it and not
+ * onConnect(). New code: onConnect().
+ */
+void onPaired(const char *name);
+
+/**
+ * Set motor output value.
+ *
+ * @param index Motor index (0-3)
+ * @param value Signed 8-bit value (-128 to 127) representing motor speed and direction.
+ * The value represents PWM duty cycle percentage:
+ * • 127: 100% PWM duty cycle in one direction
+ * • 0: stop (no power)
+ * • -127: 100% PWM duty cycle in opposite direction
+ * • -128: activates braking (short circuit)
+ * Actual rotation direction depends on motor wiring.
+ * Swap motor terminals to reverse direction if needed.
+ */
+void setMotor(uint8_t index, int8_t value);
+
+/**
+ * Set servo output value.
+ *
+ * @param index Servo index — the PCB SM header label: 0 to 3, or 0 to 2
+ * with NEO_ON_SM3. Indices that aren't servo headers are ignored.
+ * @param value Unsigned 8-bit value (0-255) representing servo position.
+ * The value corresponds to PWM high-level pulse width in
+ * 0.01ms units within a 20ms period, providing a range of
+ * 0ms to 2.55ms with 0.01ms resolution.
+ * Typical analog servos use pulse widths between 1.0ms and 2.0ms:
+ * • 100 = 1.0ms pulse
+ * • 150 = 1.5ms pulse (center position for regular analog servos)
+ * • 200 = 2.0ms pulse
+ * Advanced servos may support extended ranges (0.5ms to 2.5ms).
+ * The mapping between pulse width and physical angle varies
+ * by servo model and should be calibrated for each application.
+ */
+void setServo(uint8_t index, uint8_t value);
+
+/**
+ * Get current motor output value.
+ *
+ * @param index Motor index (0-3)
+ * @return Signed 8-bit value (-128 to 127) representing the current
+ * motor output value set by setMotor().
+ */
+int8_t getMotor(uint8_t index);
+
+/**
+ * Get current servo output value.
+ *
+ * @param index Servo index — the PCB SM header label (see setServo()).
+ * @return Unsigned 8-bit value (0-255) representing the current
+ * servo output value set by setServo().
+ */
+uint8_t getServo(uint8_t index);
+
+/**
+ * Initialization function called once at system startup.
+ *
+ * Implement this function to perform one-time setup tasks such as
+ * initializing variables, configuring hardware peripherals, or
+ * setting default motor/servo positions.
+ */
+void setup();
+
+/**
+ * Called 50 times a second (every 20 ms), with a gamepad or without, just
+ * before the motors and servos are refreshed.
+ *
+ * Implement this function to map the gamepad's report (getReport()) to motor
+ * and servo outputs (setMotor() and setServo()), and for anything that
+ * changes by itself: a light blinking, a servo creeping on, a motor speeding
+ * up. 50 calls are a second. A button held reads as pressed on every call:
+ * to act once a press, compare with the last call's. Return quickly, never
+ * wait.
+ */
+void loop();
+
+/**
+ * Called once when the gamepad's link is lost: switched off, or out of range
+ * (no packet for the link's supervision timeout, 1 s). By then getReport()
+ * is back at rest (the sticks centred, nothing pressed), and loop() runs on
+ * with that: motors that follow a stick or a button stop by themselves.
+ * Implement to end what isn't the gamepad's position: a sequence, a speed
+ * kept in a variable.
+ */
+void onDisconnect();
+
+/**
+ * Play an audio file on the attached MP3 module.
+ *
+ * @param filesn File number (1-65535) as stored on the module's SD/flash.
+ * @param force  If true, cuts off another file that is playing; the same
+ * file still playing is left to finish, not restarted. If false,
+ * only starts playback when the module is idle (BUSY line low).
+ * The call is rate-limited internally to once per 80 ms
+ * regardless of `force`.
+ */
+void mpPlay(uint16_t filesn, bool force);
+
+/**
+ * Stop playback on the attached MP3 module.
+ *
+ * Halts the current track immediately (BUSY line returns low). After
+ * a stop, the next mpPlay() — with or without `force` — starts cleanly
+ * from idle.
+ */
+void mpStop(void);
+
+/**
+ * Set the audio module's playback volume.
+ *
+ * @param value Volume level 0–30 (module has 31 steps including mute).
+ * Values ≥ 31 wrap modulo 31.
+ */
+void mpVolume(uint8_t value);
+
+/**
+ * Set the audio module's loop mode.
+ *
+ * @param isLoop true = loop current file; false = single-play then stop.
+ */
+void mpLoop(bool isLoop);
+
+/**
+ * Called once the audio module has finished its power-on sequence
+ * (~1 s after boot). Typical use is to send the initial volume and
+ * play a boot jingle. Default is a weak stub — override to customize.
+ */
+void onPlayerReady();
+
+#if NEO_ON_SM3
+/*
+ * Common color hue values for use with neoSetHSL() and neoSetColor() functions.
+ * Hue values range from 0-359 degrees on the color wheel.
+ */
+#define COLOR_RED 0
+#define COLOR_ORANGE 25
+#define COLOR_YELLOW 55
+#define COLOR_GREEN 120
+#define COLOR_TEAL 170
+#define COLOR_BLUE 210
+#define COLOR_INDIGO 240
+#define COLOR_PURPLE 275
+#define COLOR_PINK 330
+#define COLOR_WHITE 360
+
+/**
+ * Neopixel animation function called regularly by the operating system,
+ * every 125ms (8 times per second).
+ *
+ * Implement this function to create dynamic LED animations, color patterns,
+ * or visual feedback. This function is called independently of the main
+ * control loop, allowing smooth animations even when control updates are
+ * infrequent.
+ */
+void neo();
+
+/**
+ * Initialize Neopixel LED strip configuration.
+ *
+ * Call this function within setup() to configure the number of LEDs
+ * in the connected Neopixel strip. Must be called before using any
+ * other Neopixel functions.
+ *
+ * @param pixelCount Number of LEDs in the Neopixel strip (1-32).
+ */
+void neoSetup(uint8_t pixelCount);
+
+/**
+ * Set Neopixel LED color using HSL (Hue, Saturation, Lightness) color model.
+ *
+ * @param n LED index (0 to pixelCount-1, as configured by neoSetup())
+ * @param hue Hue value (0-359 degrees on color wheel)
+ * @param saturation Saturation value (0-255, 0 = grayscale, 255 = full color)
+ * @param lightness Lightness value (0-255, 0 = off, 255 = maximum brightness)
+ */
+void neoSetHSL(uint8_t n, uint16_t hue, uint8_t saturation, uint8_t lightness);
+
+/**
+ * Set Neopixel LED color using simplified color value.
+ *
+ * This is a convenience function that calls neoSetHSL() with simplified
+ * parameters. When color is in range 0-359, it's equivalent to
+ * neoSetHSL(index, color, 255, lightness) (full saturation). When color
+ * equals 360, it's equivalent to neoSetHSL(index, 0, 0, lightness) (white,
+ * saturation zero).
+ *
+ * @param index LED index (0 to pixelCount-1, as configured by neoSetup())
+ * @param color Color value (0-359 for hue, 360 for white)
+ * @param lightness Lightness value (0-255, 0 = off, 255 = maximum brightness)
+ */
+void neoSetColor(uint8_t index, uint16_t color, uint8_t lightness);
+#endif // NEO_ON_SM3
+
+#endif
